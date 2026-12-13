@@ -258,7 +258,7 @@ class App:
             return lambda: queue.pop(0)
 
         total = questions.targeted_question_count(verses)
-        self.start_round(builder, f"Practising {word.translit}", total, ("Back to word", lambda: self.show_word(word)))
+        self.start_round(builder, f"Practising {word.translit}", total, ("Back to word", lambda: self.show_word(word)), scored=False)
 
     def start_match_round(self):
         self.start_round(self.match_factory, "Match the meaning", QUESTIONS_PER_ROUND)
@@ -278,7 +278,8 @@ class App:
     def blank_factory(self):
         return lambda: questions.build_blank_question(self.words, self.sentences, self.progress)
 
-    def start_round(self, factory_builder, title, total, exit_action=None):
+    def start_round(self, factory_builder, title, total, exit_action=None, scored=True):
+        self.round_scored = scored
         self.round_builder = factory_builder
         self.round_factory = factory_builder()
         self.round_title = title
@@ -292,7 +293,7 @@ class App:
         self.next_question()
 
     def restart_round(self):
-        self.start_round(self.round_builder, self.round_title, self.round_total, self.round_exit)
+        self.start_round(self.round_builder, self.round_title, self.round_total, self.round_exit, self.round_scored)
 
     def next_question(self):
         if self.round_number == self.round_total:
@@ -311,7 +312,9 @@ class App:
         self.wrap_targets = []
         self.flow_container = None
         screen.bind("<Configure>", self.on_screen_resized)
-        self.build_timer_bar(screen)
+        self.timer_plan = None
+        if self.round_scored is True:
+            self.build_timer_bar(screen)
         self.choice_buttons = []
         self.typed_entry = None
         self.build_action_row(screen)
@@ -322,7 +325,8 @@ class App:
             self.build_typed_input(screen)
         else:
             self.build_choice_buttons(screen)
-        self.start_timer()
+        if self.round_scored is True:
+            self.start_timer()
 
     def build_timer_bar(self, screen):
         row = tk.Frame(screen, bg=BACKGROUND)
@@ -375,7 +379,8 @@ class App:
         self.timer_canvas.coords(self.timer_bar, 0, 0, 0, TIMER_BAR_HEIGHT)
         self.timer_label.configure(text="0s", fg="#333333")
         penalty = scoring.points_if_wrong(self.question.kind)
-        self.progress.apply_points(self.question.word_id, -penalty)
+        if self.round_scored is True:
+            self.progress.apply_points(self.question.word_id, -penalty)
         self.show_delta(f"-{penalty}", MISS_COLOR)
         self.reveal_answer(show_note=True)
         meaning = self.word_by_id(self.question.word_id).meaning
@@ -436,6 +441,8 @@ class App:
         tk.Label(row, text="", width=DELTA_WIDTH, bg=BACKGROUND).pack(side="left")
 
     def show_delta(self, text, color):
+        if self.round_scored is False:
+            return
         self.delta_label.configure(text=text, fg=color)
 
     def build_choice_buttons(self, screen):
@@ -523,6 +530,12 @@ class App:
 
     def apply_result(self, is_correct, multiplier):
         kind = self.question.kind
+        if self.round_scored is False:
+            if is_correct is True:
+                self.round_correct += 1
+            else:
+                self.round_wrong += 1
+            return self.progress.get_score(self.question.word_id)
         if is_correct is True:
             self.round_correct += 1
             return self.progress.apply_points(self.question.word_id, scoring.points_if_right(kind) * multiplier)
@@ -545,10 +558,13 @@ class App:
             self.penalise_chosen_word(chosen)
             penalty = scoring.points_if_wrong(self.question.kind)
             self.show_delta(f"-{penalty}", MISS_COLOR)
-            self.choice_delta_labels[chosen].configure(text=f"-{penalty}")
+            if self.round_scored is True:
+                self.choice_delta_labels[chosen].configure(text=f"-{penalty}")
         self.finish_question()
 
     def penalise_chosen_word(self, chosen):
+        if self.round_scored is False:
+            return
         chosen_word_id = self.question.choice_word_ids[chosen]
         penalty = scoring.points_if_wrong(self.question.kind)
         self.progress.apply_points(chosen_word_id, -penalty)
@@ -589,7 +605,11 @@ class App:
         tk.Label(screen, text="Round complete", font=(self.ui, 28, "bold"), bg=BACKGROUND).pack(pady=(80, 10))
         counts = f"{self.round_correct} correct   ·   {self.round_wrong} wrong   ·   {self.round_skipped} skipped   ·   {self.round_timed_out} timed out"
         tk.Label(screen, text=counts, font=(self.ui, 20), bg=BACKGROUND).pack()
-        tk.Label(screen, text=f"Stage mastery is now {self.stage_percent():.0f}%", font=(self.ui, 16), bg=BACKGROUND, fg="#555").pack(pady=10)
+        if self.round_scored is True:
+            closing = f"Stage mastery is now {self.stage_percent():.0f}%"
+        else:
+            closing = "Practice only: no points were won or lost"
+        tk.Label(screen, text=closing, font=(self.ui, 16), bg=BACKGROUND, fg="#555").pack(pady=10)
         row = tk.Frame(screen, bg=BACKGROUND)
         row.pack(pady=30)
         self.add_button(row, "Play again", self.restart_round)
