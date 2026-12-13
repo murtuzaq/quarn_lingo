@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from quran_lingo import scoring
+from quran_lingo.game import scoring
 
 GREEN = "green"
 YELLOW = "yellow"

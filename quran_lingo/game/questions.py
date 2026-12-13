@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 from quran_lingo.quran.verses import sentences_for_word
 from quran_lingo.quran.words import is_confusable
-from quran_lingo.scoring import KIND_CHOICE, KIND_TYPED
+from quran_lingo.game.scoring import KIND_CHOICE, KIND_TYPED
 
 CHOICE_COUNT = 4
 BLANK = "\u0640" * 8

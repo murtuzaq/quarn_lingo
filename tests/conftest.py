@@ -6,7 +6,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from quran_lingo import app as app_module
-from quran_lingo.progress import Progress
+from quran_lingo.progress import ProfileStore
 
 
 class FakeClock:
@@ -21,8 +21,8 @@ class FakeClock:
 
 
 @pytest.fixture(scope="session")
-def shared_app():
-    instance = app_module.App()
+def shared_app(tmp_path_factory):
+    instance = app_module.App(tmp_path_factory.mktemp("session") / "progress.db")
     yield instance
     instance.root.destroy()
 
@@ -35,11 +35,12 @@ def clock():
 @pytest.fixture
 def app(shared_app, tmp_path, clock):
     shared_app.stop_timer()
-    shared_app.progress.close()
-    shared_app.progress = Progress(tmp_path / "progress.db")
+    shared_app.store.close()
+    shared_app.store = ProfileStore(tmp_path / "progress.db")
     shared_app.clock = clock
-    shared_app.round_exit = None
-    shared_app.show_home()
+    shared_app.session = None
+    profile_id = shared_app.store.create_profile("Tester")
+    shared_app.select_profile(profile_id, "Tester")
     shared_app.root.update()
     yield shared_app
     shared_app.stop_timer()

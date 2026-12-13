@@ -1,18 +1,22 @@
 import math
 import time
 import tkinter as tk
-from tkinter import messagebox, ttk
+from tkinter import messagebox, simpledialog, ttk
 
-from quran_lingo import fonts, questions, scoring, timing
+from quran_lingo import fonts
+from quran_lingo.game import grading, scoring, timing
+from quran_lingo.game.games import practice
+from quran_lingo.game.registry import GAMES, QUESTIONS_PER_ROUND, GameContext
+from quran_lingo.game.session import RoundSession
+from quran_lingo.game.timer import RoundTimer
 from quran_lingo.arabic_flow import build_arabic_flow, build_text_flow
 from quran_lingo.quran import statistics
 from quran_lingo.quran.repository import load_sentences, load_spotlight, load_words
 from quran_lingo.quran.verses import verses_for_word
 from quran_lingo.quran.words import find_word
-from quran_lingo.progress import Progress
-from quran_lingo.typed_answer import is_typed_answer_correct
+from quran_lingo.game.summary import summarise
+from quran_lingo.progress import DATABASE_PATH, ProfileStore, Progress, validate_name
 
-QUESTIONS_PER_ROUND = 10
 VERSE_WIDTH = 820
 DELTA_WIDTH = 5
 RIGHT_COLOR = "#2a7a2a"
@@ -45,7 +49,7 @@ CHOICE_COLOR = "#ffffff"
 
 
 class App:
-    def __init__(self):
+    def __init__(self, database_path=DATABASE_PATH):
         fonts.register_arabic_font()
         self.root = tk.Tk()
         self.root.title("Quran Lingo")
@@ -58,17 +62,19 @@ class App:
         self.sentences = load_sentences()
         self.spotlight = load_spotlight()
         self.scroll_canvas = None
-        self.round_exit = None
+        self.session = None
         self.clock = time.monotonic
         self.timer_job = None
-        self.timer_plan = None
-        self.timer_started_at = 0.0
+        self.timer = RoundTimer(lambda: self.clock())
         self.wrap_targets = []
         self.flow_container = None
         self.flow_entries = None
         self.flow_size = 0
         self.flow_width = 0
-        self.progress = Progress()
+        self.store = ProfileStore(database_path)
+        self.profile_id = None
+        self.profile_name = ""
+        self.progress = None
         self.screen = None
         self.root.bind("<Escape>", self.on_escape)
         self.root.bind_all("<MouseWheel>", self.on_mouse_wheel)
@@ -76,7 +82,7 @@ class App:
 
     def run(self):
         self.root.mainloop()
-        self.progress.close()
+        self.store.close()
 
     def on_escape(self, event):
         self.show_home()
@@ -133,13 +139,6 @@ class App:
             total += self.progress.get_score(word.word_id)
         return total / len(self.words)
 
-    def coverage_percent(self):
-        scores = {}
-        for word in self.words:
-            scores[word.word_id] = self.progress.get_score(word.word_id)
-        percent = statistics.recognised_percent(self.words, scores)
-        return percent
-
     def mastered_count(self):
         count = 0
         for word in self.words:
@@ -148,26 +147,22 @@ class App:
         return count
 
     def show_home(self):
+        if self.profile_id is None:
+            self.show_profiles()
+            return
         screen = self.swap_screen(with_home_button=False)
+        self.build_player_bar(screen)
         self.build_home_header(screen)
         self.build_skill_tree(screen)
         self.build_home_buttons(screen)
 
     def build_home_header(self, screen):
         percent = self.stage_percent()
-        coverage = self.coverage_percent()
         tk.Label(screen, text="Stage 1 · The first 24 words", font=(self.ui, 22, "bold"), bg=BACKGROUND).pack(anchor="w")
         summary = f"Stage mastery {percent:.0f}%   ·   {self.mastered_count()} of {len(self.words)} words mastered"
         tk.Label(screen, text=summary, font=(self.ui, 13), bg=BACKGROUND).pack(anchor="w", pady=(4, 0))
         bar = ttk.Progressbar(screen, maximum=100, value=percent, length=560)
         bar.pack(anchor="w", pady=6)
-        tk.Label(screen, text="Click any word to study it and practise it in the most-read parts of the Quran.", font=(self.ui, 11, "italic"), bg=BACKGROUND, fg="#2a6b2a").pack(anchor="w")
-        coverage_text = f"These words are {self.stage_share():.1f}% of the Quran. You currently recognise {coverage:.1f}% of its words."
-        tk.Label(screen, text=coverage_text, font=(self.ui, 11), bg=BACKGROUND, fg="#555").pack(anchor="w", pady=(0, 10))
-
-    def stage_share(self):
-        percent = statistics.share_of_quran_percent(self.words)
-        return percent
 
     def build_skill_tree(self, screen):
         grid = tk.Frame(screen, bg=BACKGROUND)
@@ -190,22 +185,125 @@ class App:
     def build_home_buttons(self, screen):
         row = tk.Frame(screen, bg=BACKGROUND)
         row.pack(pady=14)
-        self.add_button(row, "Match the meaning", self.start_match_round)
-        self.add_button(row, "Fill in the blank", self.start_blank_round)
-        self.add_button(row, "Type the meaning", self.start_typed_round)
+        for game in GAMES:
+            self.add_button(row, game.title, lambda chosen=game: self.start_game(chosen))
         legend = f"Multiple choice: +{scoring.CHOICE_RIGHT}% right, -{scoring.CHOICE_WRONG}% wrong     Type the meaning: +{scoring.TYPED_RIGHT}% right, -{scoring.TYPED_WRONG}% wrong     Continue without answering: no change"
         tk.Label(screen, text=legend, font=(self.ui, 11), bg=BACKGROUND, fg="#555").pack(pady=(0, 10))
-        reset = tk.Button(screen, text="Reset progress", command=self.confirm_reset, font=(self.ui, 10))
-        reset.pack(anchor="e")
 
     def add_button(self, parent, text, command):
         button = tk.Button(parent, text=text, command=command, font=(self.ui, 14, "bold"), padx=16, pady=10, bg="#4f8cff", fg="white", activebackground="#3b73d9", activeforeground="white", relief="flat")
         button.pack(side="left", padx=10)
 
+    def build_player_bar(self, screen):
+        bar = tk.Frame(screen, bg=BACKGROUND)
+        bar.pack(fill="x")
+        tk.Label(bar, text=f"Player: {self.profile_name}", font=(self.ui, 12, "bold"), bg=BACKGROUND, fg="#555").pack(side="left")
+        self.small_button(bar, "Switch player", self.leave_profile).pack(side="right", padx=(8, 0))
+        self.small_button(bar, "My profile", self.show_profile_page).pack(side="right")
+
+    def small_button(self, parent, text, command):
+        return tk.Button(parent, text=text, command=command, font=(self.ui, 11, "bold"), padx=10, pady=3, bg="#e3dfd2", relief="flat")
+
+    def leave_profile(self):
+        self.profile_id = None
+        self.profile_name = ""
+        self.progress = None
+        self.show_profiles()
+
+    def select_profile(self, profile_id, name):
+        self.profile_id = profile_id
+        self.profile_name = name
+        self.progress = Progress(self.store, profile_id)
+        self.show_home()
+
+    def ranked_profiles(self):
+        ranked = []
+        for profile_id, name, last_played in self.store.list_profiles():
+            summary = summarise(self.words, self.store.scores_for(profile_id))
+            ranked.append((summary, profile_id, name, last_played))
+        ranked.sort(key=lambda entry: (-entry[0].mastery_percent, -entry[0].recognised_percent, entry[2].lower()))
+        return ranked
+
+    def show_profiles(self):
+        screen = self.swap_screen(with_home_button=False)
+        tk.Label(screen, text="Quran Lingo", font=(self.ui, 30, "bold"), bg=BACKGROUND).pack(pady=(30, 4))
+        tk.Label(screen, text="Choose your player", font=(self.ui, 16), bg=BACKGROUND, fg="#555").pack(pady=(0, 18))
+        holder = tk.Frame(screen, bg=BACKGROUND)
+        holder.pack()
+        ranked = self.ranked_profiles()
+        for position, (summary, profile_id, name, last_played) in enumerate(ranked, start=1):
+            self.build_profile_card(holder, position, summary, profile_id, name)
+        if len(ranked) == 0:
+            tk.Label(holder, text="No players yet. Add the first one!", font=(self.ui, 13), bg=BACKGROUND, fg="#555").pack(pady=10)
+        self.add_button(screen, "+ New player", self.create_profile)
+        screen.winfo_children()[-1].pack_configure(side="top", pady=20)
+
+    def build_profile_card(self, parent, position, summary, profile_id, name):
+        card = tk.Frame(parent, bg="#ffffff", highlightthickness=1, highlightbackground="#d8d3c4", cursor="hand2")
+        card.pack(fill="x", pady=5, ipadx=14, ipady=8)
+        rank = tk.Label(card, text=f"#{position}", font=(self.ui, 20, "bold"), bg="#ffffff", fg="#888", width=4)
+        rank.pack(side="left")
+        details = tk.Frame(card, bg="#ffffff")
+        details.pack(side="left", fill="x", expand=True)
+        title = tk.Label(details, text=name, font=(self.ui, 18, "bold"), bg="#ffffff", anchor="w")
+        title.pack(fill="x")
+        stats = f"Mastery {summary.mastery_percent:.0f}%   ·   {summary.mastered_count} of {summary.word_count} words mastered   ·   recognises {summary.recognised_percent:.1f}% of the Quran"
+        line = tk.Label(details, text=stats, font=(self.ui, 11), bg="#ffffff", fg="#555", anchor="w")
+        line.pack(fill="x")
+        bar = ttk.Progressbar(details, maximum=100, value=summary.mastery_percent, length=420)
+        bar.pack(anchor="w", pady=(4, 0))
+        for widget in (card, rank, details, title, line):
+            widget.bind("<Button-1>", lambda event, chosen=profile_id, chosen_name=name: self.select_profile(chosen, chosen_name))
+
+    def ask_name(self, title, initial, except_id=None):
+        others = self.store.profile_names(except_id)
+        prompt = "Player name:"
+        while True:
+            answer = simpledialog.askstring(title, prompt, initialvalue=initial, parent=self.root)
+            if answer is None:
+                return None
+            problem = validate_name(answer, others)
+            if problem == "":
+                return answer.strip()
+            prompt = f"{problem}\nPlayer name:"
+            initial = answer
+
+    def create_profile(self):
+        name = self.ask_name("New player", "")
+        if name is None:
+            return
+        profile_id = self.store.create_profile(name)
+        self.select_profile(profile_id, name)
+
+    def show_profile_page(self):
+        screen = self.swap_screen()
+        summary = summarise(self.words, self.store.scores_for(self.profile_id))
+        tk.Label(screen, text=self.profile_name, font=(self.ui, 30, "bold"), bg=BACKGROUND).pack(pady=(30, 6))
+        stats = f"Mastery {summary.mastery_percent:.0f}%   ·   {summary.mastered_count} of {summary.word_count} words mastered   ·   recognises {summary.recognised_percent:.1f}% of the Quran"
+        tk.Label(screen, text=stats, font=(self.ui, 14), bg=BACKGROUND, fg="#555").pack(pady=(0, 24))
+        row = tk.Frame(screen, bg=BACKGROUND)
+        row.pack()
+        self.add_button(row, "Change name", self.rename_profile)
+        self.add_button(row, "Reset progress", self.confirm_reset)
+        self.add_button(row, "Delete player", self.confirm_delete)
+
+    def rename_profile(self):
+        name = self.ask_name("Change name", self.profile_name, self.profile_id)
+        if name is None:
+            return
+        self.store.rename_profile(self.profile_id, name)
+        self.profile_name = name
+        self.show_profile_page()
+
     def confirm_reset(self):
-        if messagebox.askyesno("Reset progress", "Erase all mastery scores?"):
+        if messagebox.askyesno("Reset progress", f"Erase all of {self.profile_name}'s mastery scores and start over?", parent=self.root):
             self.progress.reset()
-            self.show_home()
+            self.show_profile_page()
+
+    def confirm_delete(self):
+        if messagebox.askyesno("Delete player", f"Permanently delete {self.profile_name} and all of their progress?", parent=self.root):
+            self.store.delete_profile(self.profile_id)
+            self.leave_profile()
 
     def show_word(self, word):
         screen = self.swap_screen()
@@ -252,73 +350,52 @@ class App:
         flow.pack(anchor="e", padx=10, pady=4)
         tk.Label(card, text=verse.translation, font=(self.ui, 11, "italic"), bg="#ffffff", fg="#444", wraplength=VERSE_WIDTH, justify="left").pack(anchor="w", padx=10, pady=(0, 8))
 
+    def game_context(self):
+        return GameContext(self.words, self.sentences, self.spotlight, self.progress)
+
     def start_targeted_round(self, word):
-        verses = verses_for_word(self.spotlight, word.word_id)
+        context = self.game_context()
+        make_source = practice.make_factory(context, word)
+        total = practice.question_count(context, word)
+        exit_action = ("Back to word", lambda: self.show_word(word))
+        self.start_round(RoundSession(self.progress, make_source, f"Practising {word.translit}", total, False, exit_action))
 
-        def builder():
-            queue = questions.build_targeted_questions(word, self.words, self.progress, verses)
-            return lambda: queue.pop(0)
+    def start_game(self, game):
+        context = self.game_context()
+        make_source = lambda: game.make_factory(context)
+        self.start_round(RoundSession(self.progress, make_source, game.title, QUESTIONS_PER_ROUND, True))
 
-        total = questions.targeted_question_count(verses)
-        self.start_round(builder, f"Practising {word.translit}", total, ("Back to word", lambda: self.show_word(word)), scored=False)
-
-    def start_match_round(self):
-        self.start_round(self.match_factory, "Match the meaning", QUESTIONS_PER_ROUND)
-
-    def start_blank_round(self):
-        self.start_round(self.blank_factory, "Fill in the blank", QUESTIONS_PER_ROUND)
-
-    def start_typed_round(self):
-        self.start_round(self.typed_factory, "Type the meaning", QUESTIONS_PER_ROUND)
-
-    def typed_factory(self):
-        return lambda: questions.build_typed_question(self.words, self.progress)
-
-    def match_factory(self):
-        return lambda: questions.build_match_question(self.words, self.progress)
-
-    def blank_factory(self):
-        return lambda: questions.build_blank_question(self.words, self.sentences, self.progress)
-
-    def start_round(self, factory_builder, title, total, exit_action=None, scored=True):
-        self.round_scored = scored
-        self.round_builder = factory_builder
-        self.round_factory = factory_builder()
-        self.round_title = title
-        self.round_total = total
-        self.round_exit = exit_action
-        self.round_number = 0
-        self.round_correct = 0
-        self.round_wrong = 0
-        self.round_skipped = 0
-        self.round_timed_out = 0
+    def start_round(self, session):
+        self.session = session
         self.next_question()
 
     def restart_round(self):
-        self.start_round(self.round_builder, self.round_title, self.round_total, self.round_exit, self.round_scored)
+        self.start_round(self.session.restarted())
 
     def next_question(self):
-        if self.round_number == self.round_total:
-            if self.round_scored is False:
-                self.round_exit[1]()
-                return
-            self.show_round_summary()
+        if self.session.is_finished() is True:
+            self.finish_round()
             return
-        self.round_number += 1
-        self.question = self.round_factory()
+        self.question = self.session.next_question()
         self.answered = False
         self.render_question()
+
+    def finish_round(self):
+        if self.session.scored is False:
+            self.session.exit_action[1]()
+            return
+        self.show_round_summary()
 
     def render_question(self):
         screen = self.swap_screen()
         question = self.question
-        header = f"{self.round_title}  ·  {self.round_number} / {self.round_total}"
+        header = f"{self.session.title}  ·  {self.session.number} / {self.session.total}"
         tk.Label(screen, text=header, font=(self.ui, 13), bg=BACKGROUND, fg="#555").pack(anchor="w")
         self.wrap_targets = []
         self.flow_container = None
         screen.bind("<Configure>", self.on_screen_resized)
-        self.timer_plan = None
-        if self.round_scored is True:
+        self.timer.clear()
+        if self.session.scored is True:
             self.build_timer_bar(screen)
         self.choice_buttons = []
         self.typed_entry = None
@@ -330,7 +407,7 @@ class App:
             self.build_typed_input(screen)
         else:
             self.build_choice_buttons(screen)
-        if self.round_scored is True:
+        if self.session.scored is True:
             self.start_timer()
 
     def build_timer_bar(self, screen):
@@ -343,15 +420,11 @@ class App:
         self.timer_label.pack(side="left", padx=10)
 
     def start_timer(self):
-        self.timer_plan = timing.plan_for(self.question)
-        self.timer_started_at = self.clock()
+        self.timer.start(timing.plan_for(self.question))
         self.timer_tick()
 
-    def timer_elapsed(self):
-        return self.clock() - self.timer_started_at
-
     def timer_tick(self):
-        stage = timing.stage_at(self.timer_plan, self.timer_elapsed())
+        stage = self.timer.stage()
         if stage is None:
             self.timer_job = None
             self.on_timeout()
@@ -360,9 +433,8 @@ class App:
         self.timer_job = self.root.after(TIMER_TICK_MS, self.timer_tick)
 
     def draw_timer(self, stage):
-        total = self.timer_plan.total_seconds()
-        remaining = max(0.0, total - self.timer_elapsed())
-        self.timer_canvas.coords(self.timer_bar, 0, 0, TIMER_BAR_WIDTH * remaining / total, TIMER_BAR_HEIGHT)
+        remaining = self.timer.remaining()
+        self.timer_canvas.coords(self.timer_bar, 0, 0, TIMER_BAR_WIDTH * self.timer.fraction_remaining(), TIMER_BAR_HEIGHT)
         self.timer_canvas.itemconfigure(self.timer_bar, fill=STAGE_COLORS[stage])
         text = f"{math.ceil(remaining)}s"
         if stage == timing.GREEN:
@@ -373,20 +445,17 @@ class App:
         if self.timer_job is not None:
             self.root.after_cancel(self.timer_job)
             self.timer_job = None
-        if self.timer_plan is None:
-            return None
-        return timing.stage_at(self.timer_plan, self.timer_elapsed())
+        stage = self.timer.stage()
+        return stage
 
     def on_timeout(self):
         if self.answered is True:
             return
-        self.round_timed_out += 1
+        outcome = grading.grade_timeout(self.question)
+        self.session.record(outcome)
         self.timer_canvas.coords(self.timer_bar, 0, 0, 0, TIMER_BAR_HEIGHT)
         self.timer_label.configure(text="0s", fg="#333333")
-        penalty = scoring.points_if_wrong(self.question.kind)
-        if self.round_scored is True:
-            self.progress.apply_points(self.question.word_id, -penalty)
-        self.show_delta(f"-{penalty}", MISS_COLOR)
+        self.show_delta(f"{outcome.target_points}", MISS_COLOR)
         self.reveal_answer(show_note=True)
         meaning = self.word_by_id(self.question.word_id).meaning
         self.feedback.configure(text=f"Time's up.  Answer: {meaning}", fg=MISS_COLOR)
@@ -446,7 +515,7 @@ class App:
         tk.Label(row, text="", width=DELTA_WIDTH, bg=BACKGROUND).pack(side="left")
 
     def show_delta(self, text, color):
-        if self.round_scored is False:
+        if self.session.scored is False:
             return
         self.delta_label.configure(text=text, fg=color)
 
@@ -533,46 +602,23 @@ class App:
             self.typed_entry.configure(state="disabled")
             self.continue_button.focus_set()
 
-    def apply_result(self, is_correct, multiplier):
-        kind = self.question.kind
-        if self.round_scored is False:
-            if is_correct is True:
-                self.round_correct += 1
-            else:
-                self.round_wrong += 1
-            return self.progress.get_score(self.question.word_id)
-        if is_correct is True:
-            self.round_correct += 1
-            return self.progress.apply_points(self.question.word_id, scoring.points_if_right(kind) * multiplier)
-        self.round_wrong += 1
-        return self.progress.apply_points(self.question.word_id, -scoring.points_if_wrong(kind))
-
     def on_choice(self, chosen):
         if self.answered is True:
             return
         multiplier = timing.multiplier_for(self.stop_timer())
-        correct_index = self.question.answer_index
-        is_correct = chosen == correct_index
-        self.apply_result(is_correct, multiplier)
+        outcome = grading.grade_choice(self.question, chosen, multiplier)
+        self.session.record(outcome)
+        is_correct = outcome.result == "right"
         self.reveal_answer(show_note=not is_correct)
         if is_correct is True:
-            self.show_delta(f"+{scoring.points_if_right(self.question.kind) * multiplier}", RIGHT_COLOR)
+            self.show_delta(f"+{outcome.target_points}", RIGHT_COLOR)
         else:
             self.choice_buttons[chosen].configure(bg=WRONG_COLOR)
             self.show_wrong_choice_note(chosen)
-            self.penalise_chosen_word(chosen)
-            penalty = scoring.points_if_wrong(self.question.kind)
-            self.show_delta(f"-{penalty}", MISS_COLOR)
-            if self.round_scored is True:
-                self.choice_delta_labels[chosen].configure(text=f"-{penalty}")
+            self.show_delta(f"{outcome.target_points}", MISS_COLOR)
+            if self.session.scored is True:
+                self.choice_delta_labels[chosen].configure(text=f"{outcome.chosen_points}")
         self.finish_question()
-
-    def penalise_chosen_word(self, chosen):
-        if self.round_scored is False:
-            return
-        chosen_word_id = self.question.choice_word_ids[chosen]
-        penalty = scoring.points_if_wrong(self.question.kind)
-        self.progress.apply_points(chosen_word_id, -penalty)
 
     def on_submit_typed(self):
         if self.answered is True:
@@ -582,13 +628,13 @@ class App:
             return
         multiplier = timing.multiplier_for(self.stop_timer())
         word = self.word_by_id(self.question.word_id)
-        is_correct = is_typed_answer_correct(typed, word)
-        self.apply_result(is_correct, multiplier)
-        if is_correct is True:
-            self.show_delta(f"+{scoring.points_if_right(self.question.kind) * multiplier}", RIGHT_COLOR)
+        outcome = grading.grade_typed(self.question, typed, word, multiplier)
+        self.session.record(outcome)
+        if outcome.result == "right":
+            self.show_delta(f"+{outcome.target_points}", RIGHT_COLOR)
             self.feedback.configure(text=word.meaning, fg=RIGHT_COLOR)
         else:
-            self.show_delta(f"-{scoring.points_if_wrong(self.question.kind)}", MISS_COLOR)
+            self.show_delta(f"{outcome.target_points}", MISS_COLOR)
             self.feedback.configure(text=f"Answer: {word.meaning}", fg=MISS_COLOR)
         self.finish_question()
 
@@ -596,7 +642,7 @@ class App:
         if self.answered is True:
             return
         self.stop_timer()
-        self.round_skipped += 1
+        self.session.record(grading.grade_skip())
         self.next_question()
 
     def word_by_id(self, word_id):
@@ -606,9 +652,9 @@ class App:
     def show_round_summary(self):
         screen = self.swap_screen()
         tk.Label(screen, text="Round complete", font=(self.ui, 28, "bold"), bg=BACKGROUND).pack(pady=(80, 10))
-        counts = f"{self.round_correct} correct   ·   {self.round_wrong} wrong   ·   {self.round_skipped} skipped   ·   {self.round_timed_out} timed out"
+        counts = f"{self.session.correct} correct   ·   {self.session.wrong} wrong   ·   {self.session.skipped} skipped   ·   {self.session.timed_out} timed out"
         tk.Label(screen, text=counts, font=(self.ui, 20), bg=BACKGROUND).pack()
-        if self.round_scored is True:
+        if self.session.scored is True:
             closing = f"Stage mastery is now {self.stage_percent():.0f}%"
         else:
             closing = "Practice only: no points were won or lost"
@@ -616,8 +662,8 @@ class App:
         row = tk.Frame(screen, bg=BACKGROUND)
         row.pack(pady=30)
         self.add_button(row, "Play again", self.restart_round)
-        if self.round_exit is not None:
-            exit_label, exit_command = self.round_exit
+        if self.session.exit_action is not None:
+            exit_label, exit_command = self.session.exit_action
             self.add_button(row, exit_label, exit_command)
         self.add_button(row, "Skill tree", self.show_home)
 

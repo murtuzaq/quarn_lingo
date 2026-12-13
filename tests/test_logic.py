@@ -1,8 +1,8 @@
-from quran_lingo import scoring, timing
+from quran_lingo.game import scoring, timing
 from quran_lingo.quran.repository import load_words
-from quran_lingo.questions import Question, build_match_question, build_typed_question
-from quran_lingo.progress import Progress
-from quran_lingo.typed_answer import is_typed_answer_correct
+from quran_lingo.game.questions import Question, build_match_question, build_typed_question
+from quran_lingo.progress import ProfileStore, Progress
+from quran_lingo.game.typed_answer import is_typed_answer_correct
 
 
 def test_choice_points():
@@ -33,10 +33,11 @@ def test_only_green_doubles():
 
 
 def test_progress_is_clamped(tmp_path):
-    progress = Progress(tmp_path / "p.db")
+    store = ProfileStore(tmp_path / "p.db")
+    progress = Progress(store, store.create_profile("A"))
     assert progress.apply_points(1, 150) == 100
     assert progress.apply_points(1, -500) == 0
-    progress.close()
+    store.close()
 
 
 def test_match_questions_have_four_distinct_choices_and_one_answer():
