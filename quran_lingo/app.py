@@ -297,6 +297,9 @@ class App:
 
     def next_question(self):
         if self.round_number == self.round_total:
+            if self.round_scored is False:
+                self.round_exit[1]()
+                return
             self.show_round_summary()
             return
         self.round_number += 1
