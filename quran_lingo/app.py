@@ -5,7 +5,10 @@ from tkinter import messagebox, ttk
 
 from quran_lingo import fonts, questions, scoring, timing
 from quran_lingo.arabic_flow import build_arabic_flow, build_text_flow
-from quran_lingo.data import TOTAL_QURAN_WORDS, load_sentences, load_spotlight, load_words, verses_for_word
+from quran_lingo.quran import statistics
+from quran_lingo.quran.repository import load_sentences, load_spotlight, load_words
+from quran_lingo.quran.verses import verses_for_word
+from quran_lingo.quran.words import find_word
 from quran_lingo.progress import Progress
 from quran_lingo.typed_answer import is_typed_answer_correct
 
@@ -131,10 +134,11 @@ class App:
         return total / len(self.words)
 
     def coverage_percent(self):
-        covered = 0.0
+        scores = {}
         for word in self.words:
-            covered += word.frequency * self.progress.get_score(word.word_id) / 100
-        return 100 * covered / TOTAL_QURAN_WORDS
+            scores[word.word_id] = self.progress.get_score(word.word_id)
+        percent = statistics.recognised_percent(self.words, scores)
+        return percent
 
     def mastered_count(self):
         count = 0
@@ -162,10 +166,8 @@ class App:
         tk.Label(screen, text=coverage_text, font=(self.ui, 11), bg=BACKGROUND, fg="#555").pack(anchor="w", pady=(0, 10))
 
     def stage_share(self):
-        total = 0
-        for word in self.words:
-            total += word.frequency
-        return 100 * total / TOTAL_QURAN_WORDS
+        percent = statistics.share_of_quran_percent(self.words)
+        return percent
 
     def build_skill_tree(self, screen):
         grid = tk.Frame(screen, bg=BACKGROUND)
@@ -598,10 +600,8 @@ class App:
         self.next_question()
 
     def word_by_id(self, word_id):
-        for word in self.words:
-            if word.word_id == word_id:
-                return word
-        return None
+        word = find_word(self.words, word_id)
+        return word
 
     def show_round_summary(self):
         screen = self.swap_screen()

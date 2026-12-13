@@ -1,6 +1,8 @@
 import random
 from dataclasses import dataclass
 
+from quran_lingo.quran.verses import sentences_for_word
+from quran_lingo.quran.words import is_confusable
 from quran_lingo.scoring import KIND_CHOICE, KIND_TYPED
 
 CHOICE_COUNT = 4
@@ -25,20 +27,8 @@ class Question:
     revealed_entries: list = None
 
 
-def meaning_parts(word):
-    parts = set()
-    for part in word.meaning.split(";"):
-        parts.add(part.strip())
-    return parts
 
 
-def is_confusable(first, second):
-    if first.word_id == second.word_id:
-        return True
-    shared = meaning_parts(first) & meaning_parts(second)
-    if len(shared) > 0:
-        return True
-    return False
 
 
 def pick_distractors(target, words, count):
@@ -119,12 +109,6 @@ def build_typed_question(words, progress, target=None):
     )
 
 
-def sentences_for_word(sentences, word_id):
-    matching = []
-    for sentence in sentences:
-        if sentence.word_id == word_id:
-            matching.append(sentence)
-    return matching
 
 
 def pick_sentence_target(words, sentences, progress):

@@ -1,34 +1,8 @@
 import csv
 import json
-from dataclasses import dataclass
-from pathlib import Path
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
-DATA_DIR = ROOT_DIR / "data"
-TOTAL_QURAN_WORDS = 74122
-MAX_SHOWN_VERSE_WORDS = 12
-
-
-@dataclass(frozen=True)
-class Word:
-    word_id: int
-    rank: int
-    arabic: str
-    translit: str
-    word_type: str
-    root: str
-    meaning: str
-    frequency: int
-    also_accept: list
-
-
-@dataclass(frozen=True)
-class Sentence:
-    ref: str
-    tokens: list
-    blank_index: int
-    word_id: int
-    translation: str
+from quran_lingo.paths import DATA_DIR
+from quran_lingo.quran.models import Sentence, SpotlightVerse, Word
 
 
 def load_words():
@@ -68,35 +42,6 @@ def load_sentences():
     return sentences
 
 
-@dataclass(frozen=True)
-class SpotlightVerse:
-    ref: str
-    tier: int
-    tier_label: str
-    order: int
-    label: str
-    words: list
-    translation: str
-
-    def title(self):
-        parts = [self.tier_label]
-        if self.label != self.tier_label:
-            if self.label.startswith("Quran") is False:
-                parts.append(self.label)
-        parts.append(self.ref)
-        return "  ·  ".join(parts)
-
-    def ayah_number(self):
-        return int(self.ref.split(":")[1])
-
-    def contains_word(self, word_id):
-        for segments in self.words:
-            for _, segment_word_id in segments:
-                if segment_word_id == word_id:
-                    return True
-        return False
-
-
 def load_spotlight():
     raw = json.loads((DATA_DIR / "stage1_spotlight.json").read_text(encoding="utf-8"))
     verses = []
@@ -113,14 +58,3 @@ def load_spotlight():
             )
         )
     return verses
-
-
-def verses_for_word(spotlight, word_id):
-    matching = []
-    for verse in spotlight:
-        if len(verse.words) > MAX_SHOWN_VERSE_WORDS:
-            continue
-        if verse.contains_word(word_id):
-            matching.append(verse)
-    matching.sort(key=lambda verse: (verse.tier, verse.order, verse.ayah_number()))
-    return matching

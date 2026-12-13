@@ -1,7 +1,7 @@
 import sqlite3
 from pathlib import Path
 
-from quran_lingo.data import DATA_DIR
+from quran_lingo.paths import DATA_DIR
 
 DATABASE_PATH = DATA_DIR / "progress.db"
 MAX_MASTERY = 100

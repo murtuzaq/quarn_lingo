@@ -1,5 +1,5 @@
 from quran_lingo import scoring, timing
-from quran_lingo.data import load_words
+from quran_lingo.quran.repository import load_words
 from quran_lingo.questions import Question, build_match_question, build_typed_question
 from quran_lingo.progress import Progress
 from quran_lingo.typed_answer import is_typed_answer_correct

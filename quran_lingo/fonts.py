@@ -1,7 +1,7 @@
 import ctypes
 import tkinter.font as tkfont
 
-from quran_lingo.data import ROOT_DIR
+from quran_lingo.paths import ROOT_DIR
 
 FONT_FILE = ROOT_DIR / "assets" / "fonts" / "AmiriQuran-Regular.ttf"
 FONT_PRIVATE = 0x10
