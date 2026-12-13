@@ -1,0 +1,25 @@
+id,rank,stage,arabic,translit,type,root,meaning,frequency,match_forms,also_accept
+1,1,1,مِن,min,preposition,,from; of,3226,من,from|of|out of
+2,2,1,ٱللَّه,Allah,proper noun,,Allah,2699,الله|لله,god
+3,3,1,فِى,fi,preposition,,in,1701,في,in|within|inside
+4,4,1,إِنّ,inna,accusative particle,,indeed,1682,إن,indeed|verily|truly|surely|certainly
+5,5,1,قَالَ,qala,verb (form I),ق و ل,he said,1618,قال,say|said|he says|to say|she said|they said
+6,6,1,عَلَىٰ,'ala,preposition,,on; upon,1445,على,on|upon|over|above
+7,7,1,ٱلَّذِى,alladhi,relative pronoun,,who; which,1442,الذي,who|which|that|whom|the one who
+8,8,1,لَا,la,negative particle,,no; not,1364,لا,no|not|do not|dont|never
+9,9,1,كَانَ,kana,verb (form I),ك و ن,he was,1358,كان,was|is|be|to be|were|he is|he was
+10,10,1,مَا,ma,relative pronoun / negative particle,,what; not,1970,ما,what|not|which|that|whatever
+11,11,1,رَبّ,rabb,noun,ر ب ب,lord,975,رب,master|sustainer|cherisher|my lord|our lord|god
+12,12,1,إِلَىٰ,ila,preposition,,to; towards,742,إلى,to|towards|toward|until|unto
+13,14,1,مَن,man,relative pronoun,,who; whoever,606,من,who|whoever|whom|he who|whoever
+14,15,1,إِن,in,conditional particle,,if,578,إن,if
+15,16,1,أَن,an,subordinating conjunction,,that (conj.),578,أن,that|so that|to
+16,17,1,إِلَّا,illa,restriction particle,,except; only,558,إلا,except|only|but|unless|other than
+17,18,1,ءَامَنَ,amana,verb (form IV),ا م ن,he believed,537,آمن|امن,believe|believed|to believe|he believed|have faith
+18,19,1,ذَٰلِك,dhalika,demonstrative pronoun,,that one; this,520,ذلك,that|this|that one|this one|that is
+19,20,1,عَن,'an,preposition,,about; concerning,465,عن,about|concerning|from|away from|on
+20,21,1,أَرْض,ard,noun,ا ر ض,earth; land,461,أرض|الأرض,earth|land|ground|the earth
+21,22,1,قَد,qad,particle of certainty,,already; certainly,406,قد,already|certainly|indeed|has|have|verily|surely
+22,23,1,إِذَا,idha,time adverb,,when; whenever,405,إذا,when|if|whenever|once
+23,24,1,قَوْم,qawm,noun,ق و م,people,383,قوم|القوم,people|nation|folk|tribe|a people
+24,25,1,ءَايَة,aya,noun,ا ي ي,sign; verse,382,آية,sign|verse|miracle|proof|evidence|ayah|signs

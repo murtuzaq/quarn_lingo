@@ -1,0 +1,4 @@
+__pycache__/
+data/progress.db
+data/source/
+.vscode/

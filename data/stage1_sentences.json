@@ -1,0 +1,1309 @@
+[
+ {
+  "ref": "2:52",
+  "tokens": [
+   "ثُمَّ",
+   "عَفَوْنَا",
+   "عَنكُم",
+   "مِّنۢ",
+   "بَعْدِ",
+   "ذَٰلِكَ",
+   "لَعَلَّكُمْ",
+   "تَشْكُرُونَ"
+  ],
+  "blank_index": 3,
+  "word_id": 1,
+  "translation": "Then We forgave you after that so perhaps you would be grateful."
+ },
+ {
+  "ref": "22:21",
+  "tokens": [
+   "وَلَهُم",
+   "مَّقَٰمِعُ",
+   "مِنْ",
+   "حَدِيدٍۢ"
+  ],
+  "blank_index": 2,
+  "word_id": 1,
+  "translation": "And for [striking] them are maces of iron."
+ },
+ {
+  "ref": "37:141",
+  "tokens": [
+   "فَسَاهَمَ",
+   "فَكَانَ",
+   "مِنَ",
+   "ٱلْمُدْحَضِينَ"
+  ],
+  "blank_index": 2,
+  "word_id": 1,
+  "translation": "And he drew lots and was among the losers."
+ },
+ {
+  "ref": "55:15",
+  "tokens": [
+   "وَخَلَقَ",
+   "ٱلْجَآنَّ",
+   "مِن",
+   "مَّارِجٍۢ",
+   "مِّن",
+   "نَّارٍۢ"
+  ],
+  "blank_index": 4,
+  "word_id": 1,
+  "translation": "And He created the jinn from a smokeless flame of fire."
+ },
+ {
+  "ref": "1:1",
+  "tokens": [
+   "﻿بِسْمِ",
+   "ٱللَّهِ",
+   "ٱلرَّحْمَٰنِ",
+   "ٱلرَّحِيمِ"
+  ],
+  "blank_index": 1,
+  "word_id": 2,
+  "translation": "In the name of Allah, the Entirely Merciful, the Especially Merciful."
+ },
+ {
+  "ref": "23:89",
+  "tokens": [
+   "سَيَقُولُونَ",
+   "لِلَّهِ",
+   "ۚ",
+   "قُلْ",
+   "فَأَنَّىٰ",
+   "تُسْحَرُونَ"
+  ],
+  "blank_index": 1,
+  "word_id": 2,
+  "translation": "They will say, \"[All belongs] to Allah.\" Say, \"Then how are you deluded?\""
+ },
+ {
+  "ref": "40:14",
+  "tokens": [
+   "فَٱدْعُوا۟",
+   "ٱللَّهَ",
+   "مُخْلِصِينَ",
+   "لَهُ",
+   "ٱلدِّينَ",
+   "وَلَوْ",
+   "كَرِهَ",
+   "ٱلْكَٰفِرُونَ"
+  ],
+  "blank_index": 1,
+  "word_id": 2,
+  "translation": "So invoke Allah, [being] sincere to Him in religion, although the disbelievers dislike it."
+ },
+ {
+  "ref": "77:1",
+  "tokens": [
+   "بِسْمِ",
+   "ٱللَّهِ",
+   "ٱلرَّحْمَٰنِ",
+   "ٱلرَّحِيمِ",
+   "وَٱلْمُرْسَلَٰتِ",
+   "عُرْفًۭا"
+  ],
+  "blank_index": 1,
+  "word_id": 2,
+  "translation": "By those [winds] sent forth in gusts"
+ },
+ {
+  "ref": "2:15",
+  "tokens": [
+   "ٱللَّهُ",
+   "يَسْتَهْزِئُ",
+   "بِهِمْ",
+   "وَيَمُدُّهُمْ",
+   "فِى",
+   "طُغْيَٰنِهِمْ",
+   "يَعْمَهُونَ"
+  ],
+  "blank_index": 4,
+  "word_id": 3,
+  "translation": "[But] Allah mocks them and prolongs them in their transgression [while] they wander blindly."
+ },
+ {
+  "ref": "23:61",
+  "tokens": [
+   "أُو۟لَٰٓئِكَ",
+   "يُسَٰرِعُونَ",
+   "فِى",
+   "ٱلْخَيْرَٰتِ",
+   "وَهُمْ",
+   "لَهَا",
+   "سَٰبِقُونَ"
+  ],
+  "blank_index": 2,
+  "word_id": 3,
+  "translation": "It is those who hasten to good deeds, and they outstrip [others] therein."
+ },
+ {
+  "ref": "38:2",
+  "tokens": [
+   "بَلِ",
+   "ٱلَّذِينَ",
+   "كَفَرُوا۟",
+   "فِى",
+   "عِزَّةٍۢ",
+   "وَشِقَاقٍۢ"
+  ],
+  "blank_index": 3,
+  "word_id": 3,
+  "translation": "But those who disbelieve are in pride and dissension."
+ },
+ {
+  "ref": "69:13",
+  "tokens": [
+   "فَإِذَا",
+   "نُفِخَ",
+   "فِى",
+   "ٱلصُّورِ",
+   "نَفْخَةٌۭ",
+   "وَٰحِدَةٌۭ"
+  ],
+  "blank_index": 2,
+  "word_id": 3,
+  "translation": "Then when the Horn is blown with one blast"
+ },
+ {
+  "ref": "4:106",
+  "tokens": [
+   "وَٱسْتَغْفِرِ",
+   "ٱللَّهَ",
+   "ۖ",
+   "إِنَّ",
+   "ٱللَّهَ",
+   "كَانَ",
+   "غَفُورًۭا",
+   "رَّحِيمًۭا"
+  ],
+  "blank_index": 3,
+  "word_id": 4,
+  "translation": "And seek forgiveness of Allah. Indeed, Allah is ever Forgiving and Merciful."
+ },
+ {
+  "ref": "26:117",
+  "tokens": [
+   "قَالَ",
+   "رَبِّ",
+   "إِنَّ",
+   "قَوْمِى",
+   "كَذَّبُونِ"
+  ],
+  "blank_index": 2,
+  "word_id": 4,
+  "translation": "He said, \"My Lord, indeed my people have denied me."
+ },
+ {
+  "ref": "52:17",
+  "tokens": [
+   "إِنَّ",
+   "ٱلْمُتَّقِينَ",
+   "فِى",
+   "جَنَّٰتٍۢ",
+   "وَنَعِيمٍۢ"
+  ],
+  "blank_index": 0,
+  "word_id": 4,
+  "translation": "Indeed, the righteous will be in gardens and pleasure,"
+ },
+ {
+  "ref": "78:17",
+  "tokens": [
+   "إِنَّ",
+   "يَوْمَ",
+   "ٱلْفَصْلِ",
+   "كَانَ",
+   "مِيقَٰتًۭا"
+  ],
+  "blank_index": 0,
+  "word_id": 4,
+  "translation": "Indeed, the Day of Judgement is an appointed time -"
+ },
+ {
+  "ref": "7:14",
+  "tokens": [
+   "قَالَ",
+   "أَنظِرْنِىٓ",
+   "إِلَىٰ",
+   "يَوْمِ",
+   "يُبْعَثُونَ"
+  ],
+  "blank_index": 0,
+  "word_id": 5,
+  "translation": "[Satan] said, \"Reprieve me until the Day they are resurrected.\""
+ },
+ {
+  "ref": "20:25",
+  "tokens": [
+   "قَالَ",
+   "رَبِّ",
+   "ٱشْرَحْ",
+   "لِى",
+   "صَدْرِى"
+  ],
+  "blank_index": 0,
+  "word_id": 5,
+  "translation": "[Moses] said, \"My Lord, expand for me my breast [with assurance]"
+ },
+ {
+  "ref": "26:30",
+  "tokens": [
+   "قَالَ",
+   "أَوَلَوْ",
+   "جِئْتُكَ",
+   "بِشَىْءٍۢ",
+   "مُّبِينٍۢ"
+  ],
+  "blank_index": 0,
+  "word_id": 5,
+  "translation": "[Moses] said, \"Even if I brought you proof manifest?\""
+ },
+ {
+  "ref": "27:54",
+  "tokens": [
+   "وَلُوطًا",
+   "إِذْ",
+   "قَالَ",
+   "لِقَوْمِهِۦٓ",
+   "أَتَأْتُونَ",
+   "ٱلْفَٰحِشَةَ",
+   "وَأَنتُمْ",
+   "تُبْصِرُونَ"
+  ],
+  "blank_index": 2,
+  "word_id": 5,
+  "translation": "And [mention] Lot, when he said to his people, \"Do you commit immorality while you are seeing?"
+ },
+ {
+  "ref": "2:238",
+  "tokens": [
+   "حَٰفِظُوا۟",
+   "عَلَى",
+   "ٱلصَّلَوَٰتِ",
+   "وَٱلصَّلَوٰةِ",
+   "ٱلْوُسْطَىٰ",
+   "وَقُومُوا۟",
+   "لِلَّهِ",
+   "قَٰنِتِينَ"
+  ],
+  "blank_index": 1,
+  "word_id": 6,
+  "translation": "Maintain with care the [obligatory] prayers and [in particular] the middle prayer and stand before Allah, devoutly obedient."
+ },
+ {
+  "ref": "26:221",
+  "tokens": [
+   "هَلْ",
+   "أُنَبِّئُكُمْ",
+   "عَلَىٰ",
+   "مَن",
+   "تَنَزَّلُ",
+   "ٱلشَّيَٰطِينُ"
+  ],
+  "blank_index": 2,
+  "word_id": 6,
+  "translation": "Shall I inform you upon whom the devils descend?"
+ },
+ {
+  "ref": "37:153",
+  "tokens": [
+   "أَصْطَفَى",
+   "ٱلْبَنَاتِ",
+   "عَلَى",
+   "ٱلْبَنِينَ"
+  ],
+  "blank_index": 2,
+  "word_id": 6,
+  "translation": "Has He chosen daughters over sons?"
+ },
+ {
+  "ref": "70:41",
+  "tokens": [
+   "عَلَىٰٓ",
+   "أَن",
+   "نُّبَدِّلَ",
+   "خَيْرًۭا",
+   "مِّنْهُمْ",
+   "وَمَا",
+   "نَحْنُ",
+   "بِمَسْبُوقِينَ"
+  ],
+  "blank_index": 0,
+  "word_id": 6,
+  "translation": "To replace them with better than them; and We are not to be outdone."
+ },
+ {
+  "ref": "19:77",
+  "tokens": [
+   "أَفَرَءَيْتَ",
+   "ٱلَّذِى",
+   "كَفَرَ",
+   "بِـَٔايَٰتِنَا",
+   "وَقَالَ",
+   "لَأُوتَيَنَّ",
+   "مَالًۭا",
+   "وَوَلَدًا"
+  ],
+  "blank_index": 1,
+  "word_id": 7,
+  "translation": "Then, have you seen he who disbelieved in Our verses and said, \"I will surely be given wealth and children [in the next life]?\""
+ },
+ {
+  "ref": "36:22",
+  "tokens": [
+   "وَمَا",
+   "لِىَ",
+   "لَآ",
+   "أَعْبُدُ",
+   "ٱلَّذِى",
+   "فَطَرَنِى",
+   "وَإِلَيْهِ",
+   "تُرْجَعُونَ"
+  ],
+  "blank_index": 4,
+  "word_id": 7,
+  "translation": "And why should I not worship He who created me and to whom you will be returned?"
+ },
+ {
+  "ref": "51:60",
+  "tokens": [
+   "فَوَيْلٌۭ",
+   "لِّلَّذِينَ",
+   "كَفَرُوا۟",
+   "مِن",
+   "يَوْمِهِمُ",
+   "ٱلَّذِى",
+   "يُوعَدُونَ"
+  ],
+  "blank_index": 5,
+  "word_id": 7,
+  "translation": "And woe to those who have disbelieved from their Day which they are promised."
+ },
+ {
+  "ref": "83:17",
+  "tokens": [
+   "ثُمَّ",
+   "يُقَالُ",
+   "هَٰذَا",
+   "ٱلَّذِى",
+   "كُنتُم",
+   "بِهِۦ",
+   "تُكَذِّبُونَ"
+  ],
+  "blank_index": 3,
+  "word_id": 7,
+  "translation": "Then it will be said [to them], \"This is what you used to deny.\""
+ },
+ {
+  "ref": "2:12",
+  "tokens": [
+   "أَلَآ",
+   "إِنَّهُمْ",
+   "هُمُ",
+   "ٱلْمُفْسِدُونَ",
+   "وَلَٰكِن",
+   "لَّا",
+   "يَشْعُرُونَ"
+  ],
+  "blank_index": 5,
+  "word_id": 8,
+  "translation": "Unquestionably, it is they who are the corrupters, but they perceive [it] not."
+ },
+ {
+  "ref": "21:27",
+  "tokens": [
+   "لَا",
+   "يَسْبِقُونَهُۥ",
+   "بِٱلْقَوْلِ",
+   "وَهُم",
+   "بِأَمْرِهِۦ",
+   "يَعْمَلُونَ"
+  ],
+  "blank_index": 0,
+  "word_id": 8,
+  "translation": "They cannot precede Him in word, and they act by His command."
+ },
+ {
+  "ref": "36:75",
+  "tokens": [
+   "لَا",
+   "يَسْتَطِيعُونَ",
+   "نَصْرَهُمْ",
+   "وَهُمْ",
+   "لَهُمْ",
+   "جُندٌۭ",
+   "مُّحْضَرُونَ"
+  ],
+  "blank_index": 0,
+  "word_id": 8,
+  "translation": "They are not able to help them, and they [themselves] are for them soldiers in attendance."
+ },
+ {
+  "ref": "69:33",
+  "tokens": [
+   "إِنَّهُۥ",
+   "كَانَ",
+   "لَا",
+   "يُؤْمِنُ",
+   "بِٱللَّهِ",
+   "ٱلْعَظِيمِ"
+  ],
+  "blank_index": 2,
+  "word_id": 8,
+  "translation": "Indeed, he did not used to believe in Allah, the Most Great,"
+ },
+ {
+  "ref": "4:106",
+  "tokens": [
+   "وَٱسْتَغْفِرِ",
+   "ٱللَّهَ",
+   "ۖ",
+   "إِنَّ",
+   "ٱللَّهَ",
+   "كَانَ",
+   "غَفُورًۭا",
+   "رَّحِيمًۭا"
+  ],
+  "blank_index": 5,
+  "word_id": 9,
+  "translation": "And seek forgiveness of Allah. Indeed, Allah is ever Forgiving and Merciful."
+ },
+ {
+  "ref": "37:73",
+  "tokens": [
+   "فَٱنظُرْ",
+   "كَيْفَ",
+   "كَانَ",
+   "عَٰقِبَةُ",
+   "ٱلْمُنذَرِينَ"
+  ],
+  "blank_index": 2,
+  "word_id": 9,
+  "translation": "Then look how was the end of those who were warned -"
+ },
+ {
+  "ref": "56:88",
+  "tokens": [
+   "فَأَمَّآ",
+   "إِن",
+   "كَانَ",
+   "مِنَ",
+   "ٱلْمُقَرَّبِينَ"
+  ],
+  "blank_index": 2,
+  "word_id": 9,
+  "translation": "And if the deceased was of those brought near to Allah,"
+ },
+ {
+  "ref": "75:38",
+  "tokens": [
+   "ثُمَّ",
+   "كَانَ",
+   "عَلَقَةًۭ",
+   "فَخَلَقَ",
+   "فَسَوَّىٰ"
+  ],
+  "blank_index": 1,
+  "word_id": 9,
+  "translation": "Then he was a clinging clot, and [Allah] created [his form] and proportioned [him]"
+ },
+ {
+  "ref": "6:134",
+  "tokens": [
+   "إِنَّ",
+   "مَا",
+   "تُوعَدُونَ",
+   "لَءَاتٍۢ",
+   "ۖ",
+   "وَمَآ",
+   "أَنتُم",
+   "بِمُعْجِزِينَ"
+  ],
+  "blank_index": 1,
+  "word_id": 10,
+  "translation": "Indeed, what you are promised is coming, and you will not cause failure [to Allah]."
+ },
+ {
+  "ref": "26:199",
+  "tokens": [
+   "فَقَرَأَهُۥ",
+   "عَلَيْهِم",
+   "مَّا",
+   "كَانُوا۟",
+   "بِهِۦ",
+   "مُؤْمِنِينَ"
+  ],
+  "blank_index": 2,
+  "word_id": 10,
+  "translation": "And he had recited it to them [perfectly], they would [still] not have been believers in it."
+ },
+ {
+  "ref": "51:17",
+  "tokens": [
+   "كَانُوا۟",
+   "قَلِيلًۭا",
+   "مِّنَ",
+   "ٱلَّيْلِ",
+   "مَا",
+   "يَهْجَعُونَ"
+  ],
+  "blank_index": 4,
+  "word_id": 10,
+  "translation": "They used to sleep but little of the night,"
+ },
+ {
+  "ref": "80:17",
+  "tokens": [
+   "قُتِلَ",
+   "ٱلْإِنسَٰنُ",
+   "مَآ",
+   "أَكْفَرَهُۥ"
+  ],
+  "blank_index": 2,
+  "word_id": 10,
+  "translation": "Cursed is man; how disbelieving is he."
+ },
+ {
+  "ref": "1:2",
+  "tokens": [
+   "ٱلْحَمْدُ",
+   "لِلَّهِ",
+   "رَبِّ",
+   "ٱلْعَٰلَمِينَ"
+  ],
+  "blank_index": 2,
+  "word_id": 11,
+  "translation": "[All] praise is [due] to Allah, Lord of the worlds -"
+ },
+ {
+  "ref": "23:97",
+  "tokens": [
+   "وَقُل",
+   "رَّبِّ",
+   "أَعُوذُ",
+   "بِكَ",
+   "مِنْ",
+   "هَمَزَٰتِ",
+   "ٱلشَّيَٰطِينِ"
+  ],
+  "blank_index": 1,
+  "word_id": 11,
+  "translation": "And say, \"My Lord, I seek refuge in You from the incitements of the devils,"
+ },
+ {
+  "ref": "26:192",
+  "tokens": [
+   "وَإِنَّهُۥ",
+   "لَتَنزِيلُ",
+   "رَبِّ",
+   "ٱلْعَٰلَمِينَ"
+  ],
+  "blank_index": 2,
+  "word_id": 11,
+  "translation": "And indeed, the Qur'an is the revelation of the Lord of the worlds."
+ },
+ {
+  "ref": "43:82",
+  "tokens": [
+   "سُبْحَٰنَ",
+   "رَبِّ",
+   "ٱلسَّمَٰوَٰتِ",
+   "وَٱلْأَرْضِ",
+   "رَبِّ",
+   "ٱلْعَرْشِ",
+   "عَمَّا",
+   "يَصِفُونَ"
+  ],
+  "blank_index": 1,
+  "word_id": 11,
+  "translation": "Exalted is the Lord of the heavens and the earth, Lord of the Throne, above what they describe."
+ },
+ {
+  "ref": "7:14",
+  "tokens": [
+   "قَالَ",
+   "أَنظِرْنِىٓ",
+   "إِلَىٰ",
+   "يَوْمِ",
+   "يُبْعَثُونَ"
+  ],
+  "blank_index": 2,
+  "word_id": 12,
+  "translation": "[Satan] said, \"Reprieve me until the Day they are resurrected.\""
+ },
+ {
+  "ref": "21:111",
+  "tokens": [
+   "وَإِنْ",
+   "أَدْرِى",
+   "لَعَلَّهُۥ",
+   "فِتْنَةٌۭ",
+   "لَّكُمْ",
+   "وَمَتَٰعٌ",
+   "إِلَىٰ",
+   "حِينٍۢ"
+  ],
+  "blank_index": 6,
+  "word_id": 12,
+  "translation": "And I know not; perhaps it is a trial for you and enjoyment for a time.\""
+ },
+ {
+  "ref": "37:148",
+  "tokens": [
+   "فَـَٔامَنُوا۟",
+   "فَمَتَّعْنَٰهُمْ",
+   "إِلَىٰ",
+   "حِينٍۢ"
+  ],
+  "blank_index": 2,
+  "word_id": 12,
+  "translation": "And they believed, so We gave them enjoyment [of life] for a time."
+ },
+ {
+  "ref": "56:50",
+  "tokens": [
+   "لَمَجْمُوعُونَ",
+   "إِلَىٰ",
+   "مِيقَٰتِ",
+   "يَوْمٍۢ",
+   "مَّعْلُومٍۢ"
+  ],
+  "blank_index": 1,
+  "word_id": 12,
+  "translation": "Are to be gathered together for the appointment of a known Day.\""
+ },
+ {
+  "ref": "20:100",
+  "tokens": [
+   "مَّنْ",
+   "أَعْرَضَ",
+   "عَنْهُ",
+   "فَإِنَّهُۥ",
+   "يَحْمِلُ",
+   "يَوْمَ",
+   "ٱلْقِيَٰمَةِ",
+   "وِزْرًا"
+  ],
+  "blank_index": 0,
+  "word_id": 13,
+  "translation": "Whoever turns away from it - then indeed, he will bear on the Day of Resurrection a burden,"
+ },
+ {
+  "ref": "37:10",
+  "tokens": [
+   "إِلَّا",
+   "مَنْ",
+   "خَطِفَ",
+   "ٱلْخَطْفَةَ",
+   "فَأَتْبَعَهُۥ",
+   "شِهَابٌۭ",
+   "ثَاقِبٌۭ"
+  ],
+  "blank_index": 1,
+  "word_id": 13,
+  "translation": "Except one who snatches [some words] by theft, but they are pursued by a burning flame, piercing [in brightness]."
+ },
+ {
+  "ref": "67:14",
+  "tokens": [
+   "أَلَا",
+   "يَعْلَمُ",
+   "مَنْ",
+   "خَلَقَ",
+   "وَهُوَ",
+   "ٱللَّطِيفُ",
+   "ٱلْخَبِيرُ"
+  ],
+  "blank_index": 2,
+  "word_id": 13,
+  "translation": "Does He who created not know, while He is the Subtle, the Acquainted?"
+ },
+ {
+  "ref": "87:14",
+  "tokens": [
+   "قَدْ",
+   "أَفْلَحَ",
+   "مَن",
+   "تَزَكَّىٰ"
+  ],
+  "blank_index": 2,
+  "word_id": 13,
+  "translation": "He has certainly succeeded who purifies himself"
+ },
+ {
+  "ref": "10:48",
+  "tokens": [
+   "وَيَقُولُونَ",
+   "مَتَىٰ",
+   "هَٰذَا",
+   "ٱلْوَعْدُ",
+   "إِن",
+   "كُنتُمْ",
+   "صَٰدِقِينَ"
+  ],
+  "blank_index": 4,
+  "word_id": 14,
+  "translation": "And they say, \"When is [the fulfillment of] this promise, if you should be truthful?\""
+ },
+ {
+  "ref": "26:113",
+  "tokens": [
+   "إِنْ",
+   "حِسَابُهُمْ",
+   "إِلَّا",
+   "عَلَىٰ",
+   "رَبِّى",
+   "ۖ",
+   "لَوْ",
+   "تَشْعُرُونَ"
+  ],
+  "blank_index": 0,
+  "word_id": 14,
+  "translation": "Their account is only upon my Lord, if you [could] perceive."
+ },
+ {
+  "ref": "37:157",
+  "tokens": [
+   "فَأْتُوا۟",
+   "بِكِتَٰبِكُمْ",
+   "إِن",
+   "كُنتُمْ",
+   "صَٰدِقِينَ"
+  ],
+  "blank_index": 2,
+  "word_id": 14,
+  "translation": "Then produce your scripture, if you should be truthful."
+ },
+ {
+  "ref": "56:90",
+  "tokens": [
+   "وَأَمَّآ",
+   "إِن",
+   "كَانَ",
+   "مِنْ",
+   "أَصْحَٰبِ",
+   "ٱلْيَمِينِ"
+  ],
+  "blank_index": 1,
+  "word_id": 14,
+  "translation": "And if he was of the companions of the right,"
+ },
+ {
+  "ref": "7:110",
+  "tokens": [
+   "يُرِيدُ",
+   "أَن",
+   "يُخْرِجَكُم",
+   "مِّنْ",
+   "أَرْضِكُمْ",
+   "ۖ",
+   "فَمَاذَا",
+   "تَأْمُرُونَ"
+  ],
+  "blank_index": 1,
+  "word_id": 15,
+  "translation": "Who wants to expel you from your land [through magic], so what do you instruct?\""
+ },
+ {
+  "ref": "26:12",
+  "tokens": [
+   "قَالَ",
+   "رَبِّ",
+   "إِنِّىٓ",
+   "أَخَافُ",
+   "أَن",
+   "يُكَذِّبُونِ"
+  ],
+  "blank_index": 4,
+  "word_id": 15,
+  "translation": "He said, \"My Lord, indeed I fear that they will deny me"
+ },
+ {
+  "ref": "44:22",
+  "tokens": [
+   "فَدَعَا",
+   "رَبَّهُۥٓ",
+   "أَنَّ",
+   "هَٰٓؤُلَآءِ",
+   "قَوْمٌۭ",
+   "مُّجْرِمُونَ"
+  ],
+  "blank_index": 2,
+  "word_id": 15,
+  "translation": "And [finally] he called to his Lord that these were a criminal people."
+ },
+ {
+  "ref": "75:4",
+  "tokens": [
+   "بَلَىٰ",
+   "قَٰدِرِينَ",
+   "عَلَىٰٓ",
+   "أَن",
+   "نُّسَوِّىَ",
+   "بَنَانَهُۥ"
+  ],
+  "blank_index": 3,
+  "word_id": 15,
+  "translation": "Yes. [We are] Able [even] to proportion his fingertips."
+ },
+ {
+  "ref": "3:2",
+  "tokens": [
+   "ٱللَّهُ",
+   "لَآ",
+   "إِلَٰهَ",
+   "إِلَّا",
+   "هُوَ",
+   "ٱلْحَىُّ",
+   "ٱلْقَيُّومُ"
+  ],
+  "blank_index": 3,
+  "word_id": 16,
+  "translation": "Allah - there is no deity except Him, the Ever-Living, the Sustainer of existence."
+ },
+ {
+  "ref": "26:77",
+  "tokens": [
+   "فَإِنَّهُمْ",
+   "عَدُوٌّۭ",
+   "لِّىٓ",
+   "إِلَّا",
+   "رَبَّ",
+   "ٱلْعَٰلَمِينَ"
+  ],
+  "blank_index": 3,
+  "word_id": 16,
+  "translation": "Indeed, they are enemies to me, except the Lord of the worlds,"
+ },
+ {
+  "ref": "37:74",
+  "tokens": [
+   "إِلَّا",
+   "عِبَادَ",
+   "ٱللَّهِ",
+   "ٱلْمُخْلَصِينَ"
+  ],
+  "blank_index": 0,
+  "word_id": 16,
+  "translation": "But not the chosen servants of Allah."
+ },
+ {
+  "ref": "53:39",
+  "tokens": [
+   "وَأَن",
+   "لَّيْسَ",
+   "لِلْإِنسَٰنِ",
+   "إِلَّا",
+   "مَا",
+   "سَعَىٰ"
+  ],
+  "blank_index": 3,
+  "word_id": 16,
+  "translation": "And that there is not for man except that [good] for which he strives"
+ },
+ {
+  "ref": "2:52",
+  "tokens": [
+   "ثُمَّ",
+   "عَفَوْنَا",
+   "عَنكُم",
+   "مِّنۢ",
+   "بَعْدِ",
+   "ذَٰلِكَ",
+   "لَعَلَّكُمْ",
+   "تَشْكُرُونَ"
+  ],
+  "blank_index": 5,
+  "word_id": 18,
+  "translation": "Then We forgave you after that so perhaps you would be grateful."
+ },
+ {
+  "ref": "18:23",
+  "tokens": [
+   "وَلَا",
+   "تَقُولَنَّ",
+   "لِشَا۟ىْءٍ",
+   "إِنِّى",
+   "فَاعِلٌۭ",
+   "ذَٰلِكَ",
+   "غَدًا"
+  ],
+  "blank_index": 5,
+  "word_id": 18,
+  "translation": "And never say of anything, \"Indeed, I will do that tomorrow,\""
+ },
+ {
+  "ref": "42:43",
+  "tokens": [
+   "وَلَمَن",
+   "صَبَرَ",
+   "وَغَفَرَ",
+   "إِنَّ",
+   "ذَٰلِكَ",
+   "لَمِنْ",
+   "عَزْمِ",
+   "ٱلْأُمُورِ"
+  ],
+  "blank_index": 4,
+  "word_id": 18,
+  "translation": "And whoever is patient and forgives - indeed, that is of the matters [requiring] determination."
+ },
+ {
+  "ref": "68:13",
+  "tokens": [
+   "عُتُلٍّۭ",
+   "بَعْدَ",
+   "ذَٰلِكَ",
+   "زَنِيمٍ"
+  ],
+  "blank_index": 2,
+  "word_id": 18,
+  "translation": "Cruel, moreover, and an illegitimate pretender."
+ },
+ {
+  "ref": "7:199",
+  "tokens": [
+   "خُذِ",
+   "ٱلْعَفْوَ",
+   "وَأْمُرْ",
+   "بِٱلْعُرْفِ",
+   "وَأَعْرِضْ",
+   "عَنِ",
+   "ٱلْجَٰهِلِينَ"
+  ],
+  "blank_index": 5,
+  "word_id": 19,
+  "translation": "Take what is given freely, enjoin what is good, and turn away from the ignorant."
+ },
+ {
+  "ref": "23:3",
+  "tokens": [
+   "وَٱلَّذِينَ",
+   "هُمْ",
+   "عَنِ",
+   "ٱللَّغْوِ",
+   "مُعْرِضُونَ"
+  ],
+  "blank_index": 2,
+  "word_id": 19,
+  "translation": "And they who turn away from ill speech"
+ },
+ {
+  "ref": "50:17",
+  "tokens": [
+   "إِذْ",
+   "يَتَلَقَّى",
+   "ٱلْمُتَلَقِّيَانِ",
+   "عَنِ",
+   "ٱلْيَمِينِ",
+   "وَعَنِ",
+   "ٱلشِّمَالِ",
+   "قَعِيدٌۭ"
+  ],
+  "blank_index": 3,
+  "word_id": 19,
+  "translation": "When the two receivers receive, seated on the right and on the left."
+ },
+ {
+  "ref": "74:49",
+  "tokens": [
+   "فَمَا",
+   "لَهُمْ",
+   "عَنِ",
+   "ٱلتَّذْكِرَةِ",
+   "مُعْرِضِينَ"
+  ],
+  "blank_index": 2,
+  "word_id": 19,
+  "translation": "Then what is [the matter] with them that they are, from the reminder, turning away"
+ },
+ {
+  "ref": "19:40",
+  "tokens": [
+   "إِنَّا",
+   "نَحْنُ",
+   "نَرِثُ",
+   "ٱلْأَرْضَ",
+   "وَمَنْ",
+   "عَلَيْهَا",
+   "وَإِلَيْنَا",
+   "يُرْجَعُونَ"
+  ],
+  "blank_index": 3,
+  "word_id": 20,
+  "translation": "Indeed, it is We who will inherit the earth and whoever is on it, and to Us they will be returned."
+ },
+ {
+  "ref": "23:112",
+  "tokens": [
+   "قَٰلَ",
+   "كَمْ",
+   "لَبِثْتُمْ",
+   "فِى",
+   "ٱلْأَرْضِ",
+   "عَدَدَ",
+   "سِنِينَ"
+  ],
+  "blank_index": 4,
+  "word_id": 20,
+  "translation": "[Allah] will say, \"How long did you remain on earth in number of years?\""
+ },
+ {
+  "ref": "56:4",
+  "tokens": [
+   "إِذَا",
+   "رُجَّتِ",
+   "ٱلْأَرْضُ",
+   "رَجًّۭا"
+  ],
+  "blank_index": 2,
+  "word_id": 20,
+  "translation": "When the earth is shaken with convulsion"
+ },
+ {
+  "ref": "73:14",
+  "tokens": [
+   "يَوْمَ",
+   "تَرْجُفُ",
+   "ٱلْأَرْضُ",
+   "وَٱلْجِبَالُ",
+   "وَكَانَتِ",
+   "ٱلْجِبَالُ",
+   "كَثِيبًۭا",
+   "مَّهِيلًا"
+  ],
+  "blank_index": 2,
+  "word_id": 20,
+  "translation": "On the Day the earth and the mountains will convulse and the mountains will become a heap of sand pouring down."
+ },
+ {
+  "ref": "23:1",
+  "tokens": [
+   "بِسْمِ",
+   "ٱللَّهِ",
+   "ٱلرَّحْمَٰنِ",
+   "ٱلرَّحِيمِ",
+   "قَدْ",
+   "أَفْلَحَ",
+   "ٱلْمُؤْمِنُونَ"
+  ],
+  "blank_index": 4,
+  "word_id": 21,
+  "translation": "Certainly will the believers have succeeded:"
+ },
+ {
+  "ref": "37:105",
+  "tokens": [
+   "قَدْ",
+   "صَدَّقْتَ",
+   "ٱلرُّءْيَآ",
+   "ۚ",
+   "إِنَّا",
+   "كَذَٰلِكَ",
+   "نَجْزِى",
+   "ٱلْمُحْسِنِينَ"
+  ],
+  "blank_index": 0,
+  "word_id": 21,
+  "translation": "You have fulfilled the vision.\" Indeed, We thus reward the doers of good."
+ },
+ {
+  "ref": "87:14",
+  "tokens": [
+   "قَدْ",
+   "أَفْلَحَ",
+   "مَن",
+   "تَزَكَّىٰ"
+  ],
+  "blank_index": 0,
+  "word_id": 21,
+  "translation": "He has certainly succeeded who purifies himself"
+ },
+ {
+  "ref": "91:9",
+  "tokens": [
+   "قَدْ",
+   "أَفْلَحَ",
+   "مَن",
+   "زَكَّىٰهَا"
+  ],
+  "blank_index": 0,
+  "word_id": 21,
+  "translation": "He has succeeded who purifies it,"
+ },
+ {
+  "ref": "21:12",
+  "tokens": [
+   "فَلَمَّآ",
+   "أَحَسُّوا۟",
+   "بَأْسَنَآ",
+   "إِذَا",
+   "هُم",
+   "مِّنْهَا",
+   "يَرْكُضُونَ"
+  ],
+  "blank_index": 3,
+  "word_id": 22,
+  "translation": "And when its inhabitants perceived Our punishment, at once they fled from it."
+ },
+ {
+  "ref": "43:47",
+  "tokens": [
+   "فَلَمَّا",
+   "جَآءَهُم",
+   "بِـَٔايَٰتِنَآ",
+   "إِذَا",
+   "هُم",
+   "مِّنْهَا",
+   "يَضْحَكُونَ"
+  ],
+  "blank_index": 3,
+  "word_id": 22,
+  "translation": "But when he brought them Our signs, at once they laughed at them."
+ },
+ {
+  "ref": "67:7",
+  "tokens": [
+   "إِذَآ",
+   "أُلْقُوا۟",
+   "فِيهَا",
+   "سَمِعُوا۟",
+   "لَهَا",
+   "شَهِيقًۭا",
+   "وَهِىَ",
+   "تَفُورُ"
+  ],
+  "blank_index": 0,
+  "word_id": 22,
+  "translation": "When they are thrown into it, they hear from it a [dreadful] inhaling while it boils up."
+ },
+ {
+  "ref": "83:13",
+  "tokens": [
+   "إِذَا",
+   "تُتْلَىٰ",
+   "عَلَيْهِ",
+   "ءَايَٰتُنَا",
+   "قَالَ",
+   "أَسَٰطِيرُ",
+   "ٱلْأَوَّلِينَ"
+  ],
+  "blank_index": 0,
+  "word_id": 22,
+  "translation": "When Our verses are recited to him, he says, \"Legends of the former peoples.\""
+ },
+ {
+  "ref": "7:159",
+  "tokens": [
+   "وَمِن",
+   "قَوْمِ",
+   "مُوسَىٰٓ",
+   "أُمَّةٌۭ",
+   "يَهْدُونَ",
+   "بِٱلْحَقِّ",
+   "وَبِهِۦ",
+   "يَعْدِلُونَ"
+  ],
+  "blank_index": 1,
+  "word_id": 23,
+  "translation": "And among the people of Moses is a community which guides by truth and by it establishes justice."
+ },
+ {
+  "ref": "15:62",
+  "tokens": [
+   "قَالَ",
+   "إِنَّكُمْ",
+   "قَوْمٌۭ",
+   "مُّنكَرُونَ"
+  ],
+  "blank_index": 2,
+  "word_id": 23,
+  "translation": "He said, \"Indeed, you are people unknown.\""
+ },
+ {
+  "ref": "26:105",
+  "tokens": [
+   "كَذَّبَتْ",
+   "قَوْمُ",
+   "نُوحٍ",
+   "ٱلْمُرْسَلِينَ"
+  ],
+  "blank_index": 1,
+  "word_id": 23,
+  "translation": "The people of Noah denied the messengers"
+ },
+ {
+  "ref": "44:22",
+  "tokens": [
+   "فَدَعَا",
+   "رَبَّهُۥٓ",
+   "أَنَّ",
+   "هَٰٓؤُلَآءِ",
+   "قَوْمٌۭ",
+   "مُّجْرِمُونَ"
+  ],
+  "blank_index": 4,
+  "word_id": 23,
+  "translation": "And [finally] he called to his Lord that these were a criminal people."
+ },
+ {
+  "ref": "10:97",
+  "tokens": [
+   "وَلَوْ",
+   "جَآءَتْهُمْ",
+   "كُلُّ",
+   "ءَايَةٍ",
+   "حَتَّىٰ",
+   "يَرَوُا۟",
+   "ٱلْعَذَابَ",
+   "ٱلْأَلِيمَ"
+  ],
+  "blank_index": 3,
+  "word_id": 24,
+  "translation": "Even if every sign should come to them, until they see the painful punishment."
+ },
+ {
+  "ref": "29:15",
+  "tokens": [
+   "فَأَنجَيْنَٰهُ",
+   "وَأَصْحَٰبَ",
+   "ٱلسَّفِينَةِ",
+   "وَجَعَلْنَٰهَآ",
+   "ءَايَةًۭ",
+   "لِّلْعَٰلَمِينَ"
+  ],
+  "blank_index": 4,
+  "word_id": 24,
+  "translation": "But We saved him and the companions of the ship, and We made it a sign for the worlds."
+ },
+ {
+  "ref": "37:14",
+  "tokens": [
+   "وَإِذَا",
+   "رَأَوْا۟",
+   "ءَايَةًۭ",
+   "يَسْتَسْخِرُونَ"
+  ],
+  "blank_index": 2,
+  "word_id": 24,
+  "translation": "And when they see a sign, they ridicule"
+ },
+ {
+  "ref": "54:2",
+  "tokens": [
+   "وَإِن",
+   "يَرَوْا۟",
+   "ءَايَةًۭ",
+   "يُعْرِضُوا۟",
+   "وَيَقُولُوا۟",
+   "سِحْرٌۭ",
+   "مُّسْتَمِرٌّۭ"
+  ],
+  "blank_index": 2,
+  "word_id": 24,
+  "translation": "And if they see a miracle, they turn away and say, \"Passing magic.\""
+ }
+]
