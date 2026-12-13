@@ -1,22 +1,10 @@
 import tkinter as tk
 import tkinter.font as tkfont
 
+from quran_lingo.quran.verses import highlight_entries
+
 HIGHLIGHT_COLOR = "#ffe58a"
 WORD_PADDING = 6
-
-
-def written_word(segments):
-    forms = []
-    for form, _ in segments:
-        forms.append(form)
-    return "".join(forms)
-
-
-def is_highlighted(segments, word_id):
-    for _, segment_word_id in segments:
-        if segment_word_id == word_id:
-            return True
-    return False
 
 
 def split_into_lines(entries, font, max_width):
@@ -45,7 +33,5 @@ def build_text_flow(parent, entries, family, size, max_width, background):
 
 
 def build_arabic_flow(parent, verse_words, word_id, family, size, max_width, background):
-    entries = []
-    for segments in verse_words:
-        entries.append((written_word(segments), is_highlighted(segments, word_id)))
+    entries = highlight_entries(verse_words, word_id)
     return build_text_flow(parent, entries, family, size, max_width, background)
