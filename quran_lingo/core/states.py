@@ -129,3 +129,24 @@ class SummaryState:
     skipped: int
     timed_out: int
     mastery_percent: float
+
+
+@dataclass(frozen=True)
+class PairTile:
+    text: str
+    is_arabic: bool
+    status: str
+
+
+@dataclass(frozen=True)
+class PairsState:
+    title: str
+    number: int
+    total: int
+    scored: bool
+    left: list
+    right: list
+    answered: bool
+    last_points: Optional[int]
+    feedback_text: str
+    timer: Optional[TimerState] = None

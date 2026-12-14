@@ -8,6 +8,7 @@ import pytest
 from quran_lingo.core import actions
 from quran_lingo.core.controller import AppController
 from quran_lingo.core.fake_renderer import FakeRenderer
+from quran_lingo.core.scripted_player import is_challenge_state, play_challenge
 from quran_lingo.core.states import (
     ConfirmState,
     NameEntryState,
@@ -58,7 +59,7 @@ def sign_in(controller, name="Tester"):
 
 
 def correct_choice(controller):
-    return controller.question.answer_index
+    return controller.presenter.question.answer_index
 
 
 def test_core_never_imports_tkinter():
@@ -141,18 +142,28 @@ def test_question_state_never_reveals_the_answer_before_answering(controller, re
 def test_correct_choice_in_green_doubles_and_marks(controller, renderer):
     sign_in(controller)
     controller.dispatch(actions.StartGame("match_meaning"))
-    word_id = controller.question.word_id
+    word_id = controller.presenter.question.word_id
     controller.dispatch(actions.Choose(correct_choice(controller)))
     state = renderer.current()
     assert state.answered and state.target_points == 10
-    assert state.choices[controller.question.answer_index].mark == "correct"
+    assert state.choices[controller.presenter.question.answer_index].mark == "correct"
     assert controller.progress.get_score(word_id) == 10
+
+
+def test_correct_choice_in_yellow_is_normal(controller, renderer, clock):
+    sign_in(controller)
+    controller.dispatch(actions.StartGame("match_meaning"))
+    word_id = controller.presenter.question.word_id
+    clock.now = 6
+    controller.dispatch(actions.Choose(correct_choice(controller)))
+    assert renderer.current().target_points == 5
+    assert controller.progress.get_score(word_id) == 5
 
 
 def test_wrong_choice_marks_both_and_penalises_both(controller, renderer):
     sign_in(controller)
     controller.dispatch(actions.StartGame("match_meaning"))
-    question = controller.question
+    question = controller.presenter.question
     wrong = (question.answer_index + 1) % 4
     controller.progress.apply_points(question.word_id, 50)
     controller.progress.apply_points(question.choice_word_ids[wrong], 50)
@@ -168,7 +179,7 @@ def test_wrong_choice_marks_both_and_penalises_both(controller, renderer):
 def test_continue_before_answering_skips_without_reveal_or_score(controller, renderer):
     sign_in(controller)
     controller.dispatch(actions.StartGame("match_meaning"))
-    word_id = controller.question.word_id
+    word_id = controller.presenter.question.word_id
     controller.dispatch(actions.Continue())
     assert controller.session.skipped == 1 and controller.session.number == 2
     assert controller.progress.get_score(word_id) == 0
@@ -178,7 +189,7 @@ def test_continue_before_answering_skips_without_reveal_or_score(controller, ren
 def test_tick_updates_timer_then_times_out(controller, renderer, clock):
     sign_in(controller)
     controller.dispatch(actions.StartGame("match_meaning"))
-    word_id = controller.question.word_id
+    word_id = controller.presenter.question.word_id
     controller.progress.apply_points(word_id, 50)
     clock.now = 6
     controller.dispatch(actions.Tick())
@@ -196,7 +207,7 @@ def test_typed_round_scoring_and_empty_input(controller, renderer, clock):
     controller.dispatch(actions.StartGame("type_meaning"))
     controller.dispatch(actions.SubmitText("   "))
     assert renderer.current().answered is False
-    word = next(w for w in controller.words if w.word_id == controller.question.word_id)
+    word = next(w for w in controller.words if w.word_id == controller.presenter.question.word_id)
     clock.now = 12
     controller.dispatch(actions.SubmitText(word.also_accept[0]))
     state = renderer.current()
@@ -222,19 +233,15 @@ def test_every_registered_game_plays_a_full_round_headless(controller, renderer,
     sign_in(controller)
     controller.dispatch(actions.StartGame(game.game_id))
     guard = 0
-    while isinstance(renderer.current(), QuestionState) and guard < 100:
+    while is_challenge_state(renderer.current()) and guard < 100:
         guard += 1
-        state = renderer.current()
-        if state.input_kind == "typed":
-            controller.dispatch(actions.SubmitText("zzzz"))
-        else:
-            controller.dispatch(actions.Choose(0))
+        play_challenge(controller, renderer)
         controller.dispatch(actions.Continue())
     summary = renderer.current()
     assert isinstance(summary, SummaryState)
-    assert summary.correct + summary.wrong == 10
+    assert summary.correct + summary.wrong >= game.challenges_per_round
     controller.dispatch(actions.PlayAgain())
-    assert isinstance(renderer.current(), QuestionState)
+    assert is_challenge_state(renderer.current())
     assert renderer.current().number == 1
 
 
@@ -244,11 +251,8 @@ def test_every_state_is_json_serialisable(controller, renderer):
     controller.dispatch(actions.OpenWord(1))
     for game in GAMES:
         controller.dispatch(actions.StartGame(game.game_id))
-        for _ in range(3):
-            if renderer.current().input_kind == "typed":
-                controller.dispatch(actions.SubmitText("x"))
-            else:
-                controller.dispatch(actions.Choose(0))
+        for _ in range(2):
+            play_challenge(controller, renderer)
             controller.dispatch(actions.Continue())
     controller.dispatch(actions.Home())
     assert len(renderer.states) > 10

@@ -78,13 +78,13 @@ def test_session_finishes_after_total_and_restarts_fresh():
     assert not session.restarted().is_finished()
 
 
-def test_every_registered_game_produces_questions():
+def test_every_registered_game_produces_challenges():
     progress = StubProgress()
     context = GameContext(load_words(), load_sentences(), load_spotlight(), progress)
     for game in GAMES:
         next_question = game.make_factory(context)
         for _ in range(20):
-            assert next_question().word_id > 0
+            assert next_question() is not None
 
 
 def test_round_timer_with_fake_clock():

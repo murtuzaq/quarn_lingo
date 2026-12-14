@@ -2,7 +2,7 @@ from quran_lingo.game.outcome import RIGHT, SKIPPED, TIMED_OUT, WRONG
 
 
 class RoundSession:
-    def __init__(self, progress, make_source, title, total, scored, exit_action=None):
+    def __init__(self, progress, make_source, title, total, scored, exit_action=None, presenter="question"):
         self.progress = progress
         self.make_source = make_source
         self.source = make_source()
@@ -10,6 +10,7 @@ class RoundSession:
         self.total = total
         self.scored = scored
         self.exit_action = exit_action
+        self.presenter = presenter
         self.number = 0
         self.correct = 0
         self.wrong = 0
@@ -27,7 +28,7 @@ class RoundSession:
         return question
 
     def restarted(self):
-        fresh = RoundSession(self.progress, self.make_source, self.title, self.total, self.scored, self.exit_action)
+        fresh = RoundSession(self.progress, self.make_source, self.title, self.total, self.scored, self.exit_action, self.presenter)
         return fresh
 
     def record(self, outcome):

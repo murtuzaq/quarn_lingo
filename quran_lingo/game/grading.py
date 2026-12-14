@@ -20,6 +20,15 @@ def grade_typed(question, typed, word, multiplier):
     return Outcome(WRONG, [(question.word_id, -penalty)], target_points=-penalty)
 
 
+def grade_pair(left_word, right_word):
+    if left_word.word_id == right_word.word_id:
+        points = scoring.points_if_right(scoring.KIND_PAIRS)
+        return Outcome(RIGHT, [(left_word.word_id, points)], target_points=points)
+    penalty = scoring.points_if_wrong(scoring.KIND_PAIRS)
+    events = [(left_word.word_id, -penalty), (right_word.word_id, -penalty)]
+    return Outcome(WRONG, events, target_points=-penalty, chosen_points=-penalty)
+
+
 def grade_timeout(question):
     penalty = scoring.points_if_wrong(question.kind)
     return Outcome(TIMED_OUT, [(question.word_id, -penalty)], target_points=-penalty)

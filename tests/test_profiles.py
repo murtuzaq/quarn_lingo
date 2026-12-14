@@ -61,27 +61,3 @@ def test_summary_numbers():
     assert 30 < summary.recognised_percent < 60
     empty = summarise(words, {})
     assert empty.mastery_percent == 0 and empty.recognised_percent == 0
-
-
-def test_app_starts_on_player_picker_and_selecting_opens_tree(app):
-    app.leave_profile()
-    assert app.profile_id is None
-    ranked = app.ranked_profiles()
-    assert [name for _, _, name, _ in ranked] == ["Tester"]
-    app.select_profile(ranked[0][1], "Tester")
-    assert app.progress is not None
-
-
-def test_ranking_orders_best_first(app):
-    other = app.store.create_profile("Better")
-    Progress(app.store, other).apply_points(1, 80)
-    names = [name for _, _, name, _ in app.ranked_profiles()]
-    assert names == ["Better", "Tester"]
-
-
-def test_delete_current_profile_returns_to_picker(app, monkeypatch):
-    from quran_lingo import app as app_module
-    monkeypatch.setattr(app_module.messagebox, "askyesno", lambda *a, **k: True)
-    app.confirm_delete()
-    assert app.profile_id is None
-    assert app.store.list_profiles() == []

@@ -99,3 +99,9 @@ class PlayAgain:
 @dataclass(frozen=True)
 class ExitRound:
     pass
+
+
+@dataclass(frozen=True)
+class Pick:
+    side: str
+    index: int
